@@ -12,17 +12,17 @@ So far I haven't been able to find out how the button in the escape menu spawns 
 The GUI_GRID variables are usually defined in the config.cpp or description.ext. [Here is more information from the BIKI](https://community.bistudio.com/wiki/GUI_Coordinates#GUI_GRID).
 
 # Fixing the variables
-The core of this mod. The mod creates the GUI Editor by calling a different function than vanilla A3. It is essentially the same function but with one line altered:
-`GUI_fnc_gridSet = compile preprocessfilelinenumbers ("TER_guigridfix\fnc\GUI_fnc_gridSetNew.sqf");`
-(- GUI_initNew.sqf, line 47)
-And right there the magic happens. The __size_ variables are adjusted so they actually use the defined macros. Before they were just using the default absolute values with the adjusted width and height of tiles. The only macro that was working was the GUI_GRID_H macro:
-Before:
+The core of this mod. The mod creates the GUI Editor by calling a different function than vanilla A3. It is essentially the same function but with one line altered:  
+`GUI_fnc_gridSet = compile preprocessfilelinenumbers ("TER_guigridfix\fnc\GUI_fnc_gridSetNew.sqf");`  
+(- GUI_initNew.sqf, line 47)  
+And right there the magic happens. The __size_ variables are adjusted so they actually use the defined macros. Before they were just using the default absolute values with the adjusted width and height of tiles. The only macro that was working was the GUI_GRID_H macro:  
+Before:  
 `_size = if (count _this > 0) then {_this select 0} else {[0,0,1,1]};
 ...
 _gridX = if (count _this > 1) then {_this select 1} else {_sizeW / 40};
 _gridY = if (count _this > 2) then {_this select 2} else {_sizeH / 25};
 `
-After:
+After:  
 `_size = if (count _this > 0) then {_this select 0} else {[
 	"safezoneX",
 	"safezoneY + safezoneH - (((safezoneW / safezoneH) min 1.2) / 1.2)",
